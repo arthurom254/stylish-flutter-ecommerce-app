@@ -1,22 +1,30 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:stylish/const/colors.dart';
+import 'package:stylish/utils/fontstyle.dart';
 
 class AuthScreen extends StatelessWidget {
   const AuthScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final fontStyle = StylishFontStyle();
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(32),
-          
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("Welcome\nBack!", style: montserratStyle(), maxLines: 2),
+                Text(
+                  "Welcome\nBack!",
+                  style: fontStyle.montserratStyle(
+                    color: Color(0xFF000000),
+                    fontSize: 36,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  maxLines: 2,
+                ),
                 Padding(
                   padding: EdgeInsetsGeometry.symmetric(vertical: 32),
                   child: Column(
@@ -58,7 +66,7 @@ class AuthScreen extends StatelessWidget {
                               child: Text(
                                 "Forgot Password?",
                                 textAlign: TextAlign.right,
-                                style: montserratStyle(
+                                style: fontStyle.montserratStyle(
                                   fontSize: 12,
                                   color: Color(StylishColors().primaryColor),
                                   fontWeight: FontWeight.normal,
@@ -75,7 +83,7 @@ class AuthScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-          
+
                       Container(
                         height: 55,
                         width: double.infinity,
@@ -86,7 +94,7 @@ class AuthScreen extends StatelessWidget {
                         child: Center(
                           child: Text(
                             "Login",
-                            style: montserratStyle(
+                            style: fontStyle.montserratStyle(
                               color: Colors.white,
                               fontSize: 20,
                               fontWeight: FontWeight.w600,
@@ -94,17 +102,20 @@ class AuthScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-          
+
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         child: Column(
                           spacing: 32,
                           children: [
-                            Text("- OR Continue with -", style: montserratStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.normal
-                            ),),
-                        
+                            Text(
+                              "- OR Continue with -",
+                              style: fontStyle.montserratStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.normal,
+                              ),
+                            ),
+
                             // Expanded(
                             //   child:
                             Row(
@@ -115,12 +126,19 @@ class AuthScreen extends StatelessWidget {
                                   width: 55,
                                   height: 55,
                                   decoration: BoxDecoration(
-                                    border: BoxBorder.all(color: Color(StylishColors().primaryColor), width: 2),
+                                    border: BoxBorder.all(
+                                      color: Color(
+                                        StylishColors().primaryColor,
+                                      ),
+                                      width: 2,
+                                    ),
                                     borderRadius: BorderRadius.circular(50),
-                                    gradient: LinearGradient(colors: [
-                                      Color(0xFFFCF3F6),
-                                      Color(0xFFFCF3F4),
-                                    ])
+                                    gradient: LinearGradient(
+                                      colors: [
+                                        Color(0xFFFCF3F6),
+                                        Color(0xFFFCF3F4),
+                                      ],
+                                    ),
                                   ),
                                   child: Padding(
                                     padding: const EdgeInsets.all(10),
@@ -133,12 +151,19 @@ class AuthScreen extends StatelessWidget {
                                   width: 55,
                                   height: 55,
                                   decoration: BoxDecoration(
-                                    border: BoxBorder.all(color: Color(StylishColors().primaryColor), width: 2),
+                                    border: BoxBorder.all(
+                                      color: Color(
+                                        StylishColors().primaryColor,
+                                      ),
+                                      width: 2,
+                                    ),
                                     borderRadius: BorderRadius.circular(50),
-                                    gradient: LinearGradient(colors: [
-                                      Color(0xFFFCF3F6),
-                                      Color(0xFFFCF3F4),
-                                    ])
+                                    gradient: LinearGradient(
+                                      colors: [
+                                        Color(0xFFFCF3F6),
+                                        Color(0xFFFCF3F4),
+                                      ],
+                                    ),
                                   ),
                                   child: Padding(
                                     padding: const EdgeInsets.all(10),
@@ -151,12 +176,19 @@ class AuthScreen extends StatelessWidget {
                                   width: 55,
                                   height: 55,
                                   decoration: BoxDecoration(
-                                    border: BoxBorder.all(color: Color(StylishColors().primaryColor), width: 2),
+                                    border: BoxBorder.all(
+                                      color: Color(
+                                        StylishColors().primaryColor,
+                                      ),
+                                      width: 2,
+                                    ),
                                     borderRadius: BorderRadius.circular(50),
-                                    gradient: LinearGradient(colors: [
-                                      Color(0xFFFCF3F6),
-                                      Color(0xFFFCF3F4),
-                                    ])
+                                    gradient: LinearGradient(
+                                      colors: [
+                                        Color(0xFFFCF3F6),
+                                        Color(0xFFFCF3F4),
+                                      ],
+                                    ),
                                   ),
                                   child: Padding(
                                     padding: const EdgeInsets.all(10),
@@ -166,10 +198,9 @@ class AuthScreen extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                                
                               ],
                             ),
-                        
+
                             // ),
                             Text("Create An Account Sign Up"),
                           ],
@@ -185,16 +216,4 @@ class AuthScreen extends StatelessWidget {
       ),
     );
   }
-}
-
-TextStyle montserratStyle({
-  Color color = const Color(0xFF000000),
-  double fontSize = 36,
-  FontWeight fontWeight = FontWeight.bold,
-}) {
-  return GoogleFonts.montserrat(
-    fontSize: fontSize,
-    fontWeight: fontWeight,
-    color: color,
-  );
 }

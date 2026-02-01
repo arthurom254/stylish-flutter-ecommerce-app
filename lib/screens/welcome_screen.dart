@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:stylish/const/colors.dart';
+import 'package:stylish/utils/fontstyle.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -8,6 +8,7 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dim = MediaQuery.of(context).size;
+    final montserratFontStyle = StylishFontStyle();
     return Scaffold(
       body: Stack(
         children: [
@@ -18,7 +19,7 @@ class WelcomeScreen extends StatelessWidget {
                 image: AssetImage("assets/images/get-started.jpeg"),
                 fit: BoxFit.cover,
               ),
-            )
+            ),
           ),
           Positioned(
             bottom: 0,
@@ -47,15 +48,21 @@ class WelcomeScreen extends StatelessWidget {
                   children: [
                     Text(
                       "You want Authentic, here you go!",
-                      style: montserratStyle(),
+                      style: montserratFontStyle.montserratStyle(
+                        fontSize: 34,
+                        color: Colors.white,
+                        letterSpacing: 1,
+                        fontWeight: FontWeight.w600
+                      ),
                       textAlign: TextAlign.center,
                     ),
                     Text(
                       "Find it here, buy it now!",
-                      style: montserratStyle(
+                      style: montserratFontStyle.montserratStyle(
                         color: Color(StylishColors().accentColor),
                         fontSize: 14,
-                        fontWeight: FontWeight.w400
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: 1,
                       ),
                     ),
                     SizedBox(
@@ -67,7 +74,17 @@ class WelcomeScreen extends StatelessWidget {
                         child: InkWell(
                           radius: 100,
                           onTap: () {},
-                          child: Center(child: Text("Get Started", style: montserratStyle(fontWeight: FontWeight.w600, fontSize: 23),)),
+                          child: Center(
+                            child: Text(
+                              "Get Started",
+                              style: montserratFontStyle.montserratStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 23,
+                                letterSpacing: 1,
+                                color: Colors.white
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -82,16 +99,3 @@ class WelcomeScreen extends StatelessWidget {
   }
 }
 
-TextStyle montserratStyle({
-  Color color = Colors.white,
-  double letterSpacing = 1,
-  double fontSize = 34,
-  FontWeight fontWeight = FontWeight.w600,
-}) {
-  return GoogleFonts.montserrat(
-    fontSize: fontSize,
-    fontWeight: fontWeight,
-    letterSpacing: letterSpacing,
-    color: color,
-  );
-}

@@ -18,6 +18,7 @@ class Stylish extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(
           seedColor: Color(0xFFA8A8A9),
           brightness: Brightness.light,
+          
         ),
       ),
       debugShowCheckedModeBanner: false,
